@@ -87,4 +87,28 @@ describe("study run-synthetic-user start", () => {
       persona: "Shanghai coffee consumers",
     });
   });
+
+  it("sends --promotion-code as promotion_code", async () => {
+    const tokenPath = tmpToken("fake-token");
+
+    const { code } = await runCli(
+      [
+        "--token",
+        tokenPath,
+        "study",
+        "run-synthetic-user",
+        "start",
+        "--study-id",
+        "study-1",
+        "--persona-count",
+        "2",
+        "--promotion-code",
+        "SPRING50",
+      ],
+      { COOKIY_SERVER_URL: server.url },
+    );
+
+    expect(code).toBe(0);
+    expect(requestBody).toEqual({ persona_count: 2, promotion_code: "SPRING50" });
+  });
 });

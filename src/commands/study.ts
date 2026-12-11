@@ -311,17 +311,23 @@ export function registerStudy(program: Command): void {
     )
     .option("--persona <s>", "persona / profile description")
     .option("--plain-text <s>", "deprecated alias for --persona")
+    .option(
+      "--promotion-code <s>",
+      "promotion code (free interviews while the promotion lasts)",
+    )
     .action(
       async (opts: {
         studyId: string;
         personaCount?: number;
         persona?: string;
         plainText?: string;
+        promotionCode?: string;
       }) => {
         const body: Record<string, unknown> = {};
         if (opts.personaCount !== undefined) body.persona_count = opts.personaCount;
         const persona = opts.persona ?? opts.plainText;
         if (persona !== undefined) body.persona = persona;
+        if (opts.promotionCode !== undefined) body.promotion_code = opts.promotionCode;
         await runV1(() =>
           v1.post(
             `/v1/studies/${encodeURIComponent(opts.studyId)}/fake-interview`,
