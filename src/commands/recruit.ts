@@ -22,6 +22,10 @@ export function registerRecruit(program: Command): void {
       "add N participants on top of existing",
       parseIntOption("incremental-participants"),
     )
+    .option(
+      "--promotion-code <s>",
+      "promotion code (free interviews while the promotion lasts)",
+    )
     .action(
       async (opts: {
         studyId?: string;
@@ -29,6 +33,7 @@ export function registerRecruit(program: Command): void {
         confirmationToken?: string;
         plainText?: string;
         incrementalParticipants?: number;
+        promotionCode?: string;
       }) => {
         if (!opts.confirmationToken && !opts.plainText) {
           die("recruit start: --plain-text is required");
@@ -48,6 +53,7 @@ export function registerRecruit(program: Command): void {
         if (opts.incrementalParticipants !== undefined) {
           body.incremental_participants = opts.incrementalParticipants;
         }
+        if (opts.promotionCode !== undefined) body.promotion_code = opts.promotionCode;
 
         const step = opts.confirmationToken ? "confirm" : "preview";
         let path: string;
